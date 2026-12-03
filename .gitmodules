@@ -1,0 +1,6 @@
+[submodule "external/TurkishValidators"]
+	path = external/TurkishValidators
+	url = https://github.com/ekremozenn/TurkishValidators.git
+[submodule "external/AspNetCore.Idempotency"]
+	path = external/AspNetCore.Idempotency
+	url = https://github.com/ekremozenn/AspNetCore.Idempotency.git

@@ -1,0 +1,39 @@
+@host = http://localhost:5000
+
+### 1. Register a customer
+POST {{host}}/api/customers
+Content-Type: application/json
+Idempotency-Key: customer-001
+
+{
+  "fullName": "Ayşe Yılmaz",
+  "nationalId": "10000000146",
+  "phone": "0532 123 45 67",
+  "email": "ayse@example.com"
+}
+
+### 2. Place an order (use the id from step 1)
+POST {{host}}/api/orders
+Content-Type: application/json
+Idempotency-Key: order-001
+
+{
+  "customerId": "PUT-CUSTOMER-ID-HERE",
+  "shippingAddress": { "city": "İstanbul", "district": "Kadıköy", "street": "Moda Cad. No:1", "postalCode": "34710" },
+  "lines": [
+    { "productCode": "KB-01", "productName": "Mekanik Klavye", "unitPrice": 2499.90, "quantity": 1 },
+    { "productCode": "MS-02", "productName": "Kablosuz Mouse", "unitPrice": 799.50, "quantity": 2 }
+  ]
+}
+
+### 3. Pay, ship, read
+POST {{host}}/api/orders/PUT-ORDER-ID-HERE/pay
+
+###
+POST {{host}}/api/orders/PUT-ORDER-ID-HERE/ship
+Content-Type: application/json
+
+{ "trackingNumber": "YK123456789TR" }
+
+###
+GET {{host}}/api/orders/PUT-ORDER-ID-HERE
